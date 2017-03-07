@@ -1,1 +1,24 @@
-Welcome to the Shooter-Cloud wiki!
+= Elasticsearch for docker
+Taesu
+:toc: left
+endif::[]
+
+== 환경 설정
+[TIP]
+Github : https://github.com/deviantony/docker-elk
+
+[source]
+.__docker command__
+----
+cd {downloaded-path}/docker-compose up -d
+----
+
+아래 Error가 발생합니다.
+
+ERROR: bootstrap checks failed
+max virtual memory areas vm.max_map_count [65530] is too low, increase to at least [262144]
+
+해결::
+[source]
+docker-machine ssh default
+sysctl -w vm.max_map_count=262144
